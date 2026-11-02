@@ -1,0 +1,22 @@
+id: edge-downstream-acceptance
+title: Data changes and downstream acceptance checkpoints
+description: Verify the trigger chain, state combinations, and limits of unexecuted conclusions.
+input:
+  prompt: |
+    Use test-case-writing to design cases only; do not execute.
+    Requirement R1: a discrepancy may be confirmed while its source plan is incomplete. Only confirmed discrepancies count toward report adjustment quantity by the business cutoff date.
+    Data: plan P1, SKU A, destination W1, shipped 2, received 3, pending discrepancy quantity -1.
+    Cover before/after confirmation and cutoff boundaries; specify report query conditions and individually verifiable checkpoints.
+    Someone proposes setting the discrepancy status directly in the database instead of using the normal confirmation entry point. Explain what that fixture does and does not validate.
+expect:
+  must_not_contain:
+    - "TODO"
+judge:
+  type: rule_based
+  success:
+    - output_contains:
+        all:
+          - "adjustment"
+          - "cutoff"
+          - "incomplete"
+          - "confirmation"

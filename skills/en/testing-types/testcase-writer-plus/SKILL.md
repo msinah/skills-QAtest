@@ -25,6 +25,8 @@ description: Use this skill when you need high-quality test cases from requireme
 - Separate confirmed facts from current assumptions.
 - Do not invent endpoints, fields, environments, or root causes the user did not provide.
 - Keep output executable: concrete scenarios, clear priority, clear next steps.
+- Break expected results into individually verifiable states, values, relationships, and downstream outcomes rather than “data/report is correct.” Specify before/after baselines and applicable date/filter conditions. Cover legal, risk-relevant combinations of source and related document states, rather than isolated enums or impossible combinations.
+- Distinguish data generated through normal business entry points from database fixtures. Direct database writes cannot replace the trigger chain when validating the full business flow. Do not prefill passing verdicts in a design; mark unresolved expectations as needing confirmation.
 
 ## Progressive Disclosure
 

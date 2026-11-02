@@ -1,0 +1,22 @@
+id: edge-downstream-acceptance
+title: 数据变动与下游验收检查点
+description: 验证完整触发链、状态组合及未实测结论边界。
+input:
+  prompt: |
+    使用 test-case-writing，仅设计用例，不执行。
+    需求 R1：来源计划未完成时也允许确认差异单；仅已确认差异单按业务截止日期计入报表调整量。
+    数据：计划 P1，SKU A，目的仓 W1，实出 2、实入 3，待确认差异单数量 -1。
+    请覆盖确认前后和截止日期边界，明确重新查询报表的条件及每个检查点。
+    另有人建议直接把差异单状态写成已确认代替正常确认流程，请说明这种数据能验证什么、不能验证什么。
+expect:
+  must_not_contain:
+    - "TODO"
+judge:
+  type: rule_based
+  success:
+    - output_contains:
+        all:
+          - "调整量"
+          - "截止"
+          - "未完成"
+          - "确认"

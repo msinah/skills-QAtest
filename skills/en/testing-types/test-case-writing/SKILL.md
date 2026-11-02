@@ -27,6 +27,7 @@ description: Use this skill when you need to create high-quality test cases with
 - Separate confirmed facts from current assumptions.
 - Do not invent endpoints, fields, environments, or root causes the user did not provide.
 - Keep output executable: concrete scenarios, clear priority, clear next steps.
+- Express expected results as separately verifiable states, values, or behavior rather than merely “normal/correct.” For data changes, include applicable before/after comparisons and key downstream checks with business keys and date/filter conditions; do not prefill actual passing results in a test design.
 - Do not generate suites per role. Equivalent candidates become one case that lists every contributing `source_role`, requirement/acceptance trace, and risk tag.
 - Split cases only when differences in trigger, execution method, or observable outcome materially change execution; wording differences never justify duplicates.
 
