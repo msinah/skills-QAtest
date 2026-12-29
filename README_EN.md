@@ -1,15 +1,19 @@
 <div align="right"><strong><a href="./README.md">🇨🇳中文</a></strong> | <strong>🇬🇧English</strong></div>
 
-# Awesome QA Skills
+# Skills QAtest
 
 A language-partitioned **AI testing skills library** (Agent Skills) for Codex, Cursor, Claude Code, Kiro, OpenCode, Trae, and similar tools. It ships independently installable, composable skills for testing workflows and testing types.
 
+This repository builds on [Awesome QA Skills](https://github.com/naodeng/awesome-qa-skills) and adds `erp-qa-workflow`: requirements/reviews → case updates → QA data → execution → log diagnosis → XMind result writeback. Upstream attribution and the [license](LICENSE) remain in effect for use and redistribution.
+
+**Execution workflow:** [English Skill](skills/en/testing-workflows/erp-qa-workflow/SKILL.md) · [Usage and adaptation](docs/integrations/ERP_QA_WORKFLOW_EN.md) · [Starting examples](skills/en/testing-workflows/erp-qa-workflow/examples/start.md)
+
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-blue.svg)](./LICENSE)
-[![Skills](https://img.shields.io/badge/skills-328%20(zh%2Ben)-0A7EA4)](./docs/catalog/skills-index_EN.md)
-[![Workflows](https://img.shields.io/badge/workflows-10-informational)](./skills/en/testing-workflows/)
+[![Skills](https://img.shields.io/badge/skills-330%20(zh%2Ben)-0A7EA4)](./docs/catalog/skills-index_EN.md)
+[![Workflows](https://img.shields.io/badge/workflows-11-informational)](./skills/en/testing-workflows/)
 [![Testing types](https://img.shields.io/badge/testing%20types-149-informational)](./skills/en/testing-types/)
 [![Skill engineering](https://img.shields.io/badge/skill%20engineering-5-informational)](./skills/en/skill-engineering/)
-[![skills.sh](https://skills.sh/b/naodeng/awesome-qa-skills)](https://skills.sh/naodeng/awesome-qa-skills)
+[![skills.sh](https://skills.sh/b/msinah/skills-QAtest)](https://skills.sh/msinah/skills-QAtest)
 
 **Online directory:** [https://inaodeng.com/qaskills/](https://inaodeng.com/qaskills/)
 
@@ -23,6 +27,7 @@ This is a bilingual Skill library for AI-assisted QA work. Each Skill can be cop
 
 | Scenario | Representative entry points | What it helps with |
 | --- | --- | --- |
+| ERP/WMS execution and resumption | `erp-qa-workflow` | Reuse review rules, prepare QA data, execute, diagnose logs, and update XMind results |
 | Requirements and test design | `requirements-analysis`, `test-strategy`, `test-case-writing` | Turn requirements, risks, and constraints into traceable test plans and cases |
 | Functional, API, and UI testing | `functional-testing`, `api-testing`, `ui-test-playwright` | Design executable checks for business flows, APIs, and browser scenarios |
 | Regression, performance, and quality engineering | `regression-test-selection`, `performance-testing`, `code-review` | Select risk-based regression scope, analyze performance, and shift quality left |
@@ -42,13 +47,13 @@ The repository-level entry point discovers English Skills by canonical name:
 
 ```bash
 # Install the English functional-testing Skill
-npx skills add naodeng/awesome-qa-skills --skill functional-testing
+npx skills add msinah/skills-QAtest --skill functional-testing
 
 # Optional: target Codex explicitly
-npx skills add naodeng/awesome-qa-skills --skill functional-testing -a codex
+npx skills add msinah/skills-QAtest --skill functional-testing -a codex
 
 # Install the full English collection
-npx skills add naodeng/awesome-qa-skills
+npx skills add msinah/skills-QAtest
 ```
 
 #### 中文 Skills / Chinese Skills
@@ -57,10 +62,10 @@ Chinese Skills require explicit selection of the `skills/zh` source. EN and ZH i
 
 ```bash
 # Install the Chinese functional-testing Skill
-npx skills add https://github.com/naodeng/awesome-qa-skills/tree/main/skills/zh --skill functional-testing
+npx skills add https://github.com/msinah/skills-QAtest/tree/main/skills/zh --skill functional-testing
 
 # Install the full Chinese collection
-npx skills add https://github.com/naodeng/awesome-qa-skills/tree/main/skills/zh
+npx skills add https://github.com/msinah/skills-QAtest/tree/main/skills/zh
 ```
 
 See the [Skills CLI integration guide](docs/integrations/SKILLS_CLI_INTEGRATION_EN.md) for advanced and CI-pinned commands, Chinese collections, `list` / `use` / `update` / `remove`, and the Tested / Ecosystem compatible boundary.
@@ -84,13 +89,13 @@ powershell -ExecutionPolicy Bypass -File .\install-skills-windows.ps1 -Tool code
 ### 3. Clone the full repository
 
 ```bash
-git clone https://github.com/naodeng/awesome-qa-skills.git .skills/awesome-qa-skills
+git clone https://github.com/msinah/skills-QAtest.git .skills/awesome-qa-skills
 ```
 
 ### 4. Add it as a Git submodule
 
 ```bash
-git submodule add https://github.com/naodeng/awesome-qa-skills.git .skills/awesome-qa-skills
+git submodule add https://github.com/msinah/skills-QAtest.git .skills/awesome-qa-skills
 ```
 
 ### 5. Copy a Skill manually
@@ -149,7 +154,7 @@ Core QA Skills → Engineering QA Skills → Production Quality Skills → AI Na
 
 ## Complete Skill catalog
 
-Each language provides **164** Skills: 10 workflows, 149 testing types, and 5 Skill Engineering packages; **328** bilingual directories in total. Physical directories remain stable; the catalog below is logical navigation only.
+Each language provides **165** Skills: 11 workflows, 149 testing types, and 5 Skill Engineering packages; **330** bilingual directories in total. Physical directories remain stable; the catalog below is logical navigation only.
 
 ### Cross-phase workflows
 
@@ -171,6 +176,7 @@ Workflows orchestrate lifecycle phases and do not form a fifth capability stage.
 | --- | --- | --- |
 | Daily Testing Workflow | [`daily-testing-workflow`](skills/en/testing-workflows/daily-testing-workflow/) | Use this skill when you need a day-by-day QA routine including planning, execution, bug reporting, and end-of-day wrap-up; triggers include daily testing workf… |
 | Sprint Testing Workflow | [`sprint-testing-workflow`](skills/en/testing-workflows/sprint-testing-workflow/) | Use this skill when you need a sprint-based QA workflow from planning through review and retrospective; triggers include sprint testing workflow and sprint QA… |
+| ERP QA Execution Workflow | [`erp-qa-workflow`](skills/en/testing-workflows/erp-qa-workflow/) | Coordinate rules, cases, authorized execution, diagnosis, and traceable result delivery. |
 | Project Delivery Perspective | [`project-delivery-perspective`](skills/en/testing-workflows/project-delivery-perspective/) | Capture attributable delivery constraints and actions for supported strategy and report-review stages without changing quality facts. |
 
 #### Release
@@ -535,11 +541,11 @@ Suggested pilots: `functional-testing`, `api-testing`, `api-test-bruno`, `bug-re
 | [skills-composition_EN.md](docs/catalog/skills-composition_EN.md) | v1.5.2 five structured routes, primary/optional Skills, and navigation relations |
 | [QA_SKILLS_EVOLUTION_ROADMAP_EN.md](docs/governance/QA_SKILLS_EVOLUTION_ROADMAP_EN.md) | Four-stage capability evolution and R&D/testing lifecycle map |
 | [DOCUMENTATION_POLICY_EN.md](docs/governance/DOCUMENTATION_POLICY_EN.md) | Chinese-first bilingual documentation policy |
-| [SKILL_GOVERNANCE_V1_EN.md](docs/governance/SKILL_GOVERNANCE_V1_EN.md) | v1.0 source-governance baseline and current 164-pair static-record entry point (earlier baseline: 79 pairs; not runtime quality) |
+| [SKILL_GOVERNANCE_V1_EN.md](docs/governance/SKILL_GOVERNANCE_V1_EN.md) | v1.0 source-governance baseline and current 165-pair static-record entry point (earlier baseline: 79 pairs; not runtime quality) |
 | [PHASE_0_V1_4_CLOSEOUT_EN.md](docs/governance/PHASE_0_V1_4_CLOSEOUT_EN.md) | Evidence closeout and version boundaries for all 35 v1.4 Project cards (not release approval) |
 | [BILINGUAL_CONSISTENCY_CONTRACT_EN.md](docs/governance/BILINGUAL_CONSISTENCY_CONTRACT_EN.md) | Contract for Chinese/English paths, entry points, Catalog, and links |
 | [QUALITY_SCORE_EVAL_CONTRACT_EN.md](docs/governance/QUALITY_SCORE_EVAL_CONTRACT_EN.md) | Nine-dimension scoring and minimum Eval artifact standard |
-| [WORKFLOW_EVAL_INSTALL_SYNC_EN.md](docs/governance/WORKFLOW_EVAL_INSTALL_SYNC_EN.md) | Bilingual, Eval, and installation checklist for 10 Workflows |
+| [WORKFLOW_EVAL_INSTALL_SYNC_EN.md](docs/governance/WORKFLOW_EVAL_INSTALL_SYNC_EN.md) | Bilingual, Eval, and installation checklist for 11 Workflows |
 | [PHASE_1_REQUIREMENTS_QUALITY_EN.md](docs/governance/PHASE_1_REQUIREMENTS_QUALITY_EN.md) | v1.1 Phase 1 scope, cards, evidence, and acceptance boundaries for the first five requirement-quality Skills |
 | [SKILL_EVAL_RULES_EN.md](docs/SKILL_EVAL_RULES_EN.md) | Twenty local deterministic evaluation rules for `codex exec --json` Skill traces |
 | [skills/DIRECTORY_GUIDE_EN.md](skills/DIRECTORY_GUIDE_EN.md) | Directory and naming rules |

@@ -1,0 +1,18 @@
+id: basic-design
+title: 设计可追溯用例
+description: 设计可追溯用例
+input:
+  prompt: 使用 erp-qa-workflow，只设计不执行。需求R1：已确认差异单按业务截止日期计入库存报表调整量。计划未完成时仍可确认差异单。请设计确认前后、截止日期边界和正常确认入口与数据库夹具的覆盖区别。按
+    Rule ID、Case ID、检查点、预期结果、执行状态组织输出。
+expect:
+  must_not_contain:
+  - TODO
+judge:
+  type: rule_based
+  success:
+  - output_contains:
+      all:
+      - Rule ID
+      - Case ID
+      - 检查点
+      - 未执行

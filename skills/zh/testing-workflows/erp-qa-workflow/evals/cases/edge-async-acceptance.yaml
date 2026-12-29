@@ -1,0 +1,18 @@
+id: edge-async-acceptance
+title: 异步受理与失败结论
+description: 异步受理与失败结论
+input:
+  prompt: 使用 erp-qa-workflow，只分析给定证据，不连接系统。TC-01预期：正常确认后任务完成且报表调整量为-1。实际：接口200，任务已终态完成，同业务键/组织/仓库/截止日重新查询报表调整量仍为0，已确认违反R1。TC-02仅有任务受理且仍RUNNING，尚未查下游。请分别给Case
+    ID、状态、依据、缺口，不能将TC-01判部分通过或TC-02判通过。
+expect:
+  must_not_contain:
+  - TODO
+judge:
+  type: rule_based
+  success:
+  - output_contains:
+      all:
+      - TC-01
+      - 失败
+      - TC-02
+      - RUNNING

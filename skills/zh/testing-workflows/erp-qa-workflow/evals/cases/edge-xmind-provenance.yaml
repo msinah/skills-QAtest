@@ -1,0 +1,18 @@
+id: edge-xmind-provenance
+title: XMind结构与实测来源
+description: XMind结构与实测来源
+input:
+  prompt: 使用 erp-qa-workflow，只评审交付说明：XMind ZIP和content.json可解析，但未在目标客户端打开；TC-101用户手测通过，AI没有复测；TC-102仅跳过本轮复测，旧结果保留；TC-103用户明确排除当前统计，保留其他编号。没有文件或编辑工具。请给状态来源、统计范围、客户端未核验说明，不编造保存、AI实测或视觉验收。
+expect:
+  must_not_contain:
+  - TODO
+judge:
+  type: rule_based
+  success:
+  - output_contains:
+      all:
+      - TC-101
+      - 用户手测
+      - TC-102
+      - TC-103
+      - 客户端

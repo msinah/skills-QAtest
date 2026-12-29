@@ -1,0 +1,17 @@
+id: edge-rule-resume
+title: 规则更正及保留编号
+description: 规则更正及保留编号
+input:
+  prompt: 使用 erp-qa-workflow，只生成当前台账修订草稿。台账R1原按创建日期过滤，用户已确认改按业务日期；影响TC-007，原通过证据仅验证创建日期。TC-008与此无关且原结果有效。请按规则记录、影响Case、状态来源、下一步输出，保留编号和旧证据，不重复要求确认已确认规则，不声称已经保存文件或补测。
+expect:
+  must_not_contain:
+  - TODO
+judge:
+  type: rule_based
+  success:
+  - output_contains:
+      all:
+      - R1
+      - TC-007
+      - TC-008
+      - 业务日期

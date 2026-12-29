@@ -17,6 +17,7 @@ REPRESENTATIVE_NAMES = (
     "performance-testing",
     "ai-agent-testing",
     "release-testing-workflow",
+    "erp-qa-workflow",
     "skill-change-verification",
 )
 
@@ -77,7 +78,7 @@ class SkillsCliCompatibilityTests(unittest.TestCase):
         result = self.run_validator("--fail-on-findings")
 
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("skills_scanned=14", result.stdout)
+        self.assertIn("skills_scanned=16", result.stdout)
         self.assertIn("findings=0", result.stdout)
 
     def test_yaml_block_scalar_description_is_accepted(self) -> None:
@@ -154,7 +155,7 @@ class SkillsCliCompatibilityTests(unittest.TestCase):
 
         self.assertNotEqual(result.returncode, 0)
         payload = json.loads(report.read_text(encoding="utf-8"))
-        self.assertEqual(payload["summary"]["skills_scanned"], 7)
+        self.assertEqual(payload["summary"]["skills_scanned"], 8)
         self.assertTrue(any(item["category"] == "CONTRACT" for item in payload["findings"]))
 
 

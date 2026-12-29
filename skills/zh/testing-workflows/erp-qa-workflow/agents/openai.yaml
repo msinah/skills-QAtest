@@ -1,0 +1,9 @@
+version: 1
+metadata:
+  key: "erp-qa-workflow"
+interface:
+  display_name: "ERP测试执行工作流"
+  short_description: "复用评审规则，串联用例、QA数据、实测、日志排查与XMind结果交付"
+  default_prompt: "使用 $erp-qa-workflow，基于本次需求与已有台账推进授权范围内的测试，逐项验证结果并回写主文件。"
+policy:
+  allow_implicit_invocation: true

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import tempfile
@@ -38,7 +39,7 @@ class RouterSelectionJudgeTest(unittest.TestCase):
                     expected_path.write_text(json.dumps(EXPECTED), encoding="utf-8")
 
                     valid = subprocess.run(
-                        [str(script)],
+                        [shutil.which("bash") or "bash", script.as_posix()],
                         cwd=workdir,
                         env={
                             **os.environ,
@@ -53,7 +54,7 @@ class RouterSelectionJudgeTest(unittest.TestCase):
 
                     invalid_payload = {**EXPECTED, "additional_skill": "security-testing"}
                     invalid = subprocess.run(
-                        [str(script)],
+                        [shutil.which("bash") or "bash", script.as_posix()],
                         cwd=workdir,
                         env={
                             **os.environ,

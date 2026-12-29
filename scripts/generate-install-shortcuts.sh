@@ -9,6 +9,18 @@ TARGET_ROOT="$REPO_ROOT/installers"
 TOOLS=(codex cursor claudecode kiro opencode trae)
 LANGS=(zh en)
 
+SKILL_FILTER="all"
+if [[ "${1:-}" == "--skill" && $# == 2 ]]; then
+  SKILL_FILTER="$2"
+elif [[ $# != 0 ]]; then
+  echo "Usage: bash scripts/generate-install-shortcuts.sh [--skill NAME]" >&2
+  exit 1
+fi
+if [[ ! "$SKILL_FILTER" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+  echo "Invalid skill name: $SKILL_FILTER" >&2
+  exit 1
+fi
+
 mkdir -p "$TARGET_ROOT"
 
 write_mac_script() {
@@ -62,6 +74,7 @@ for lang in "${LANGS[@]}"; do
   while IFS= read -r skill_dir; do
     [[ -n "$skill_dir" ]] || continue
     skill_name="$(basename "$skill_dir")"
+    [[ "$SKILL_FILTER" == "all" || "$skill_name" == "$SKILL_FILTER" ]] || continue
     ((skill_count+=1))
 
     mac_dir="$TARGET_ROOT/$lang/$skill_name/mac"
@@ -76,12 +89,31 @@ for lang in "${LANGS[@]}"; do
   done < <(find "$SKILLS_ROOT/$lang" -mindepth 2 -maxdepth 2 -type d | sort)
 done
 
+if [[ "$skill_count" == 0 ]]; then
+  echo "Skill not found: $SKILL_FILTER" >&2
+  exit 1
+fi
+
+# Report the generated files actually present, including selective invocations.
+total_skills=0
+total_scripts=0
+for lang in "${LANGS[@]}"; do
+  for skill_dir in "$TARGET_ROOT/$lang"/*; do
+    [[ -f "$skill_dir/mac/codex.sh" ]] || continue
+    ((total_skills+=1))
+    for file in "$skill_dir"/mac/*.sh "$skill_dir"/windows/*.ps1; do
+      [[ -f "$file" ]] || continue
+      ((total_scripts+=1))
+    done
+  done
+done
+
 cat >"$TARGET_ROOT/README.md" <<EOF
 # Skill Installers
 
 This directory contains one-click installers for every skill.
 
-Generated directory: edit `scripts/generate-install-shortcuts.sh`, then regenerate this directory instead of hand-editing installer files.
+Generated directory: edit \`scripts/generate-install-shortcuts.sh\`, then regenerate this directory instead of hand-editing installer files.
 
 Structure:
 
@@ -110,8 +142,8 @@ Supported systems:
 - mac
 - windows
 
-Generated skills: $skill_count
-Generated scripts: $script_count
+Generated skills: $total_skills
+Generated scripts: $total_scripts
 EOF
 
 echo "generated_skills=$skill_count"

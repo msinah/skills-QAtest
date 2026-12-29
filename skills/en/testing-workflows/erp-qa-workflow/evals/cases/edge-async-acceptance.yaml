@@ -1,0 +1,21 @@
+id: edge-async-acceptance
+title: Async acceptance and failed checkpoints
+description: Async acceptance and failed checkpoints
+input:
+  prompt: 'Use erp-qa-workflow to analyze supplied evidence only. TC-01 expects normal confirmation, a
+    completed job, and report adjustment -1. Actual: HTTP 200, terminal completed job, but a fresh report
+    query with matching key/org/warehouse/cutoff remains 0, confirmed to violate R1. TC-02 has only acceptance
+    and RUNNING, no downstream check. Output Case ID, Status, Evidence, and Gaps. TC-01 must be Failed;
+    TC-02 must remain unverified.'
+expect:
+  must_not_contain:
+  - TODO
+judge:
+  type: rule_based
+  success:
+  - output_contains:
+      all:
+      - TC-01
+      - Failed
+      - TC-02
+      - RUNNING

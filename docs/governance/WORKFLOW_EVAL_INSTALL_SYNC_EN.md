@@ -2,14 +2,15 @@
 
 # Workflow / Eval / Installation Synchronization Checklist
 
-This checklist keeps the physical paths, bilingual packages, minimum Eval artifacts, and installation entry points for the 10 current cross-phase Workflows together. It is documentation and structural evidence, not proof that a Workflow ran in a real project.
+This checklist keeps the physical paths, bilingual packages, minimum Eval artifacts, and installation entry points for the 11 current cross-phase Workflows together. It is documentation and structural evidence, not proof that a Workflow ran in a real project.
 
-## 10 Workflows
+## 11 Workflows
 
 | Workflow | Chinese path | English path | Eval structure |
 | --- | --- | --- | --- |
 | `daily-testing-workflow` | `skills/zh/testing-workflows/daily-testing-workflow` | `skills/en/testing-workflows/daily-testing-workflow` | `eval.yaml` + three case classes |
 | `discover-testing` | `skills/zh/testing-workflows/discover-testing` | `skills/en/testing-workflows/discover-testing` | `eval.yaml` + three case classes |
+| `erp-qa-workflow` | `skills/zh/testing-workflows/erp-qa-workflow` | `skills/en/testing-workflows/erp-qa-workflow` | `eval.yaml` + 6 cases |
 | `multi-role-quality-synthesis` | `skills/zh/testing-workflows/multi-role-quality-synthesis` | `skills/en/testing-workflows/multi-role-quality-synthesis` | `eval.yaml` + three case classes |
 | `product-quality-perspective` | `skills/zh/testing-workflows/product-quality-perspective` | `skills/en/testing-workflows/product-quality-perspective` | `eval.yaml` + three case classes |
 | `project-delivery-perspective` | `skills/zh/testing-workflows/project-delivery-perspective` | `skills/en/testing-workflows/project-delivery-perspective` | `eval.yaml` + three case classes |
@@ -30,7 +31,7 @@ bash scripts/install-skills-mac.sh --tool codex --lang en --dry-run
 powershell -ExecutionPolicy Bypass -File .\scripts\install-skills-windows.ps1 -Tool codex -Lang zh
 
 # npx skills
-npx skills add https://github.com/naodeng/awesome-qa-skills/tree/main/skills/en/testing-workflows/discover-testing -g -a codex -y
+npx skills add https://github.com/msinah/skills-QAtest/tree/main/skills/en/testing-workflows/discover-testing -g -a codex -y
 ```
 
 `--lang zh|en|all` selects the source language and `--skill` uses the physical slug. Install Chinese and English same-named packages separately to avoid overwriting each other. The root installers, Windows script, and per-Skill shortcuts are documented in the [installation guide](../../scripts/INSTALL_SKILLS.md).

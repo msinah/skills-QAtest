@@ -12,19 +12,19 @@
 
 ```bash
 # 安装 English functional-testing
-npx skills add naodeng/awesome-qa-skills --skill functional-testing
+npx skills add msinah/skills-QAtest --skill functional-testing
 
 # 可选：显式指定 Codex target
-npx skills add naodeng/awesome-qa-skills --skill functional-testing -a codex
+npx skills add msinah/skills-QAtest --skill functional-testing -a codex
 
 # 安装 English 全量集合
-npx skills add naodeng/awesome-qa-skills
+npx skills add msinah/skills-QAtest
 ```
 
 中文必须显式选择语言源；同一 target 默认只安装一种语言：
 
 ```bash
-npx skills add https://github.com/naodeng/awesome-qa-skills/tree/main/skills/zh --skill functional-testing
+npx skills add https://github.com/msinah/skills-QAtest/tree/main/skills/zh --skill functional-testing
 ```
 
 ## V2 分发契约
@@ -44,10 +44,10 @@ README 的日常命令保持简单、不锁定版本。复现 CI 或需要确定
 
 ```bash
 # 固定版本安装 English functional-testing 到全局 Codex target
-npx --yes skills@1.7.0 add naodeng/awesome-qa-skills --skill functional-testing -g -a codex -y
+npx --yes skills@1.7.0 add msinah/skills-QAtest --skill functional-testing -g -a codex -y
 
 # 固定版本显式安装 Chinese functional-testing
-npx --yes skills@1.7.0 add https://github.com/naodeng/awesome-qa-skills/tree/main/skills/zh --skill functional-testing -g -a codex -y
+npx --yes skills@1.7.0 add https://github.com/msinah/skills-QAtest/tree/main/skills/zh --skill functional-testing -g -a codex -y
 
 # 查看记录、更新和移除
 npx --yes skills@1.7.0 list --json
@@ -68,15 +68,15 @@ bash scripts/check_skills_cli_compatibility.sh
 该入口完成一组小而稳定的检查：
 
 - 本地静态契约：`SKILL.md`、frontmatter、`name`、目录一致性、同语言重复、EN/ZH canonical name 对齐。
-- 代表性发现：`requirements-analysis`、`functional-testing`、`api-testing`、`performance-testing`、`ai-agent-testing`、`release-testing-workflow`、`skill-change-verification`。
+- 代表性发现：`requirements-analysis`、`functional-testing`、`api-testing`、`performance-testing`、`ai-agent-testing`、`release-testing-workflow`、`erp-qa-workflow`、`skill-change-verification`。
 - 固定 `skills@1.7.0` 的 repository-level `--list` discovery。
-- English-first 的 `functional-testing` 全局 Codex smoke，并验证安装后的 `SKILL.md`、canonical name 和 English 标题。
+- 独立临时项目中的 English-first `functional-testing` 以及 ERP 工作流中英文 Codex 安装 smoke，核对技能资源与语言，避免覆盖个人安装。
 
-CI 在现有 `project-quality.yml` 中使用一个 `skills-cli-compatibility` job，并将 `SKILLS_CLI_PACKAGE` 指向当前 checkout，确保 PR 验证的是本次变更而不是固定远程默认分支。手动运行未设置该变量时，默认使用 `naodeng/awesome-qa-skills`；要对本地 checkout 复现 CI，可运行 `SKILLS_CLI_PACKAGE="$PWD" bash scripts/check_skills_cli_compatibility.sh`。不会运行 latest Canary，也不把 Skill 总数作为契约。该 gate 不声称完成全量真实安装、模型 replay、浏览器运行时、业务验收或发布证据。
+CI 在现有 `project-quality.yml` 中使用一个 `skills-cli-compatibility` job，并将 `SKILLS_CLI_PACKAGE` 指向当前 checkout，确保 PR 验证的是本次变更而不是固定远程默认分支。手动运行未设置该变量时，默认使用 `msinah/skills-QAtest`；要对本地 checkout 复现 CI，可运行 `SKILLS_CLI_PACKAGE="$PWD" bash scripts/check_skills_cli_compatibility.sh`。不会运行 latest Canary，也不把 Skill 总数作为契约。该 gate 不声称完成全量真实安装、模型 replay、浏览器运行时、业务验收或发布证据。
 
 ## Tested 与 Ecosystem compatible
 
-- **Tested by this repository**：固定 `skills@1.7.0`、仓库级 English discovery、上述代表性名称和 English `functional-testing` Codex 安装 smoke。
+- **Tested by this repository**：固定 `skills@1.7.0`、仓库级 English discovery、上述代表性名称和 English `functional-testing` 及 ERP 工作流中英文 Codex 安装 smoke。
 - **Ecosystem compatible**：上游 CLI 声明可用但没有本仓库持续 gate 证据的 Agent、版本或路径。不能把它写成项目 Tested。
 
 ## 旧安装器与手工路径

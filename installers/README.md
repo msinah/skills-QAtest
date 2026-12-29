@@ -6,7 +6,7 @@ Generated directory: edit `scripts/generate-install-shortcuts.sh`, then regenera
 
 Structure:
 
-```text
+```
 installers/{lang}/{skill-name}/{os}/{tool-script}
 ```
 
@@ -31,5 +31,5 @@ Supported systems:
 - mac
 - windows
 
-Generated skills: 76
-Generated scripts: 912
+Generated skills: 78
+Generated scripts: 936

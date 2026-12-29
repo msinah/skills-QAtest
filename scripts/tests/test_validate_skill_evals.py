@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -12,10 +13,11 @@ class ValidateSkillEvalsTest(unittest.TestCase):
         repo_root = Path(__file__).resolve().parents[2]
         with TemporaryDirectory() as temporary:
             env = os.environ.copy()
-            env["PATH"] = f"{temporary}:/usr/bin:/bin"
+            bash = shutil.which("bash")
+            self.assertIsNotNone(bash, "bash is required for the shell validation fixture")
             env["REQUIRE_SKILL_UP"] = "1"
             result = subprocess.run(
-                ["bash", str(repo_root / "scripts" / "validate_skill_evals.sh")],
+                [bash, "-c", 'export PATH=/usr/bin:/bin; exec bash "$1"', "bash", (repo_root / "scripts" / "validate_skill_evals.sh").as_posix()],
                 cwd=repo_root,
                 env=env,
                 capture_output=True,

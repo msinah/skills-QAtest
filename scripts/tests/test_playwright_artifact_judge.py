@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import unittest
@@ -32,7 +33,7 @@ class PlaywrightArtifactJudgeTest(unittest.TestCase):
         for script in scripts:
             with self.subTest(script=script):
                 valid = subprocess.run(
-                    ["bash", str(script)],
+                    [shutil.which("bash") or "bash", str(script)],
                     cwd=repo_root,
                     env={**os.environ, "EVAL_FINAL_MESSAGE": VALID_ARTIFACT, "EVAL_EXIT_CODE": "0"},
                     capture_output=True,
@@ -40,7 +41,7 @@ class PlaywrightArtifactJudgeTest(unittest.TestCase):
                     check=False,
                 )
                 invalid = subprocess.run(
-                    ["bash", str(script)],
+                    [shutil.which("bash") or "bash", str(script)],
                     cwd=repo_root,
                     env={**os.environ, "EVAL_FINAL_MESSAGE": INVALID_MARKERS, "EVAL_EXIT_CODE": "0"},
                     capture_output=True,

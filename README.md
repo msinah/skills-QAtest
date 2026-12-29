@@ -1,15 +1,19 @@
 <div align="right"><strong>🇨🇳中文</strong> | <strong><a href="./README_EN.md">🇬🇧English</a></strong></div>
 
-# Awesome QA Skills
+# Skills QAtest
 
 按语言分区的 **AI 测试辅助技能库**（Agent Skills）。面向 Codex、Cursor、Claude Code、Kiro、OpenCode、Trae 等工具，提供可独立安装、可组合调用的测试工作流与测试类型技能。
 
+本仓库在 [Awesome QA Skills](https://github.com/naodeng/awesome-qa-skills) 基础上维护测试实践，新增 `erp-qa-workflow`：需求/评审核对 → 用例修订 → QA 数据 → 实际执行 → 日志定位 → XMind 结果回写。上游版权和 [许可证](LICENSE)保留，使用与分发须遵循原许可证。
+
+**执行工作流：** [中文技能](skills/zh/testing-workflows/erp-qa-workflow/SKILL.md) · [使用与工具适配](docs/integrations/ERP_QA_WORKFLOW.md) · [启动示例](skills/zh/testing-workflows/erp-qa-workflow/examples/start.md)
+
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-blue.svg)](./LICENSE)
-[![Skills](https://img.shields.io/badge/skills-328%20(zh%2Ben)-0A7EA4)](./docs/catalog/skills-index.md)
-[![Workflows](https://img.shields.io/badge/workflows-10-informational)](./skills/zh/testing-workflows/)
+[![Skills](https://img.shields.io/badge/skills-330%20(zh%2Ben)-0A7EA4)](./docs/catalog/skills-index.md)
+[![Workflows](https://img.shields.io/badge/workflows-11-informational)](./skills/zh/testing-workflows/)
 [![Testing types](https://img.shields.io/badge/testing%20types-149-informational)](./skills/zh/testing-types/)
 [![Skill engineering](https://img.shields.io/badge/skill%20engineering-5-informational)](./skills/zh/skill-engineering/)
-[![skills.sh](https://skills.sh/b/naodeng/awesome-qa-skills)](https://skills.sh/naodeng/awesome-qa-skills)
+[![skills.sh](https://skills.sh/b/msinah/skills-QAtest)](https://skills.sh/msinah/skills-QAtest)
 
 **在线目录：** [https://inaodeng.com/qaskills/](https://inaodeng.com/qaskills/)
 
@@ -23,6 +27,7 @@
 
 | 场景 | 代表入口 | 适合解决的问题 |
 | --- | --- | --- |
+| ERP/WMS 实际测试与续测 | `erp-qa-workflow` | 复用评审规则，准备QA数据、执行补测、查日志并回写XMind |
 | 需求与测试设计 | `requirements-analysis`、`test-strategy`、`test-case-writing` | 从需求、风险和约束形成可追踪的测试方案与用例 |
 | 功能、API 与 UI 测试 | `functional-testing`、`api-testing`、`ui-test-playwright` | 为业务流程、接口和浏览器场景设计可执行测试 |
 | 回归、性能与质量工程 | `regression-test-selection`、`performance-testing`、`code-review` | 根据变更和风险选择回归范围，分析性能并前移质量 |
@@ -42,13 +47,13 @@
 
 ```bash
 # 安装英文 functional-testing
-npx skills add naodeng/awesome-qa-skills --skill functional-testing
+npx skills add msinah/skills-QAtest --skill functional-testing
 
 # 可选：指定 Codex 目标
-npx skills add naodeng/awesome-qa-skills --skill functional-testing -a codex
+npx skills add msinah/skills-QAtest --skill functional-testing -a codex
 
 # 安装全部英文 Skills
-npx skills add naodeng/awesome-qa-skills
+npx skills add msinah/skills-QAtest
 ```
 
 #### 中文 Skill
@@ -57,10 +62,10 @@ npx skills add naodeng/awesome-qa-skills
 
 ```bash
 # 安装中文 functional-testing
-npx skills add https://github.com/naodeng/awesome-qa-skills/tree/main/skills/zh --skill functional-testing
+npx skills add https://github.com/msinah/skills-QAtest/tree/main/skills/zh --skill functional-testing
 
 # 安装全部中文 Skills
-npx skills add https://github.com/naodeng/awesome-qa-skills/tree/main/skills/zh
+npx skills add https://github.com/msinah/skills-QAtest/tree/main/skills/zh
 ```
 
 高级、CI 固定版本、中文集合、`list` / `use` / `update` / `remove` 以及 Tested / Ecosystem compatible 边界见 [Skills CLI 集成指南](docs/integrations/SKILLS_CLI_INTEGRATION.md)。
@@ -84,13 +89,13 @@ powershell -ExecutionPolicy Bypass -File .\install-skills-windows.ps1 -Tool code
 ### 3. 克隆完整仓库
 
 ```bash
-git clone https://github.com/naodeng/awesome-qa-skills.git .skills/awesome-qa-skills
+git clone https://github.com/msinah/skills-QAtest.git .skills/awesome-qa-skills
 ```
 
 ### 4. 作为 Git 子模块
 
 ```bash
-git submodule add https://github.com/naodeng/awesome-qa-skills.git .skills/awesome-qa-skills
+git submodule add https://github.com/msinah/skills-QAtest.git .skills/awesome-qa-skills
 ```
 
 ### 5. 手动复制
@@ -149,7 +154,7 @@ Core QA Skills → Engineering QA Skills → Production Quality Skills → AI Na
 
 ## 完整技能目录
 
-每种语言共 **164** 个 Skill：10 个工作流、149 个测试类型和 5 个 Skill Engineering；中英文合计 **328** 个目录。物理目录保持稳定，下面只提供逻辑导航。
+每种语言共 **165** 个 Skill：11 个工作流、149 个测试类型和 5 个 Skill Engineering；中英文合计 **330** 个目录。物理目录保持稳定，下面只提供逻辑导航。
 
 ### 跨阶段工作流
 
@@ -171,6 +176,7 @@ Core QA Skills → Engineering QA Skills → Production Quality Skills → AI Na
 | --- | --- | --- |
 | 日常测试工作流程 | [`daily-testing-workflow`](skills/zh/testing-workflows/daily-testing-workflow/) | 按日常节奏完成计划、执行、缺陷跟踪和日终收口。 |
 | 迭代测试工作流程 | [`sprint-testing-workflow`](skills/zh/testing-workflows/sprint-testing-workflow/) | 覆盖迭代计划、测试执行、评审和复盘的质量工作流。 |
+| ERP 测试执行工作流 | [`erp-qa-workflow`](skills/zh/testing-workflows/erp-qa-workflow/) | 从规则与用例推进授权执行、异常定位和可追溯结果交付。 |
 | 项目交付视角 | [`project-delivery-perspective`](skills/zh/testing-workflows/project-delivery-perspective/) | 在支持的策略与报告评审阶段记录带来源的交付约束和行动，不改变质量事实。 |
 
 #### 发布与综合
@@ -535,11 +541,11 @@ bash scripts/run_skill_eval.sh skills/zh/testing-types/functional-testing/evals/
 | [skills-composition.md](docs/catalog/skills-composition.md) | v1.5.2 五条结构化路由、主/辅 Skill 和导航关系 |
 | [QA_SKILLS_EVOLUTION_ROADMAP.md](docs/governance/QA_SKILLS_EVOLUTION_ROADMAP.md) | 四层能力演进与研发测试阶段地图 |
 | [DOCUMENTATION_POLICY.md](docs/governance/DOCUMENTATION_POLICY.md) | 中文优先的双语文档治理策略 |
-| [SKILL_GOVERNANCE_V1.md](docs/governance/SKILL_GOVERNANCE_V1.md) | v1.0 源代码治理基线与当前 164 对静态记录入口（早期基线 79 对；不代表运行质量） |
+| [SKILL_GOVERNANCE_V1.md](docs/governance/SKILL_GOVERNANCE_V1.md) | v1.0 源代码治理基线与当前 165 对静态记录入口（早期基线 79 对；不代表运行质量） |
 | [PHASE_0_V1_4_CLOSEOUT.md](docs/governance/PHASE_0_V1_4_CLOSEOUT.md) | v1.4 35 张 Project 卡的证据收口与版本边界（不代表发布批准） |
 | [BILINGUAL_CONSISTENCY_CONTRACT.md](docs/governance/BILINGUAL_CONSISTENCY_CONTRACT.md) | 中英文路径、入口、Catalog 与链接一致性契约 |
 | [QUALITY_SCORE_EVAL_CONTRACT.md](docs/governance/QUALITY_SCORE_EVAL_CONTRACT.md) | 九维评分与最低 Eval 工件标准 |
-| [WORKFLOW_EVAL_INSTALL_SYNC.md](docs/governance/WORKFLOW_EVAL_INSTALL_SYNC.md) | 10 个 Workflow 的双语、Eval 与安装入口同步清单 |
+| [WORKFLOW_EVAL_INSTALL_SYNC.md](docs/governance/WORKFLOW_EVAL_INSTALL_SYNC.md) | 11 个 Workflow 的双语、Eval 与安装入口同步清单 |
 | [PHASE_1_REQUIREMENTS_QUALITY.md](docs/governance/PHASE_1_REQUIREMENTS_QUALITY.md) | v1.1 Phase 1 前五个需求质量 Skill 的范围、卡片、证据和验收边界 |
 | [SKILL_EVAL_RULES.md](docs/SKILL_EVAL_RULES.md) | `codex exec --json` trace 的 20 条本地确定性 Skill 评测规则 |
 | [skills/DIRECTORY_GUIDE.md](skills/DIRECTORY_GUIDE.md) | 目录与命名规范 |

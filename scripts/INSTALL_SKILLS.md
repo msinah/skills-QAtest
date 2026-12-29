@@ -78,20 +78,20 @@ The [`skills` CLI](https://www.skills.sh/docs/cli) is the recommended distributi
 
 ```bash
 # install one English Skill
-npx skills add naodeng/awesome-qa-skills --skill functional-testing
+npx skills add msinah/skills-QAtest --skill functional-testing
 
 # optionally target Codex
-npx skills add naodeng/awesome-qa-skills --skill functional-testing -a codex
+npx skills add msinah/skills-QAtest --skill functional-testing -a codex
 
 # install the full English collection
-npx skills add naodeng/awesome-qa-skills
+npx skills add msinah/skills-QAtest
 ```
 
 Chinese is an explicit source selection because EN and ZH intentionally share canonical names:
 
 ```bash
 # install one Chinese Skill
-npx skills add https://github.com/naodeng/awesome-qa-skills/tree/main/skills/zh --skill functional-testing
+npx skills add https://github.com/msinah/skills-QAtest/tree/main/skills/zh --skill functional-testing
 ```
 
 ### Advanced and CI-pinned commands
@@ -100,7 +100,7 @@ CI fixes the compatibility check to `skills@1.7.0`. Use the pinned form when rep
 
 ```bash
 # install functional-testing globally for Codex
-npx --yes skills@1.7.0 add naodeng/awesome-qa-skills --skill functional-testing -g -a codex -y
+npx --yes skills@1.7.0 add msinah/skills-QAtest --skill functional-testing -g -a codex -y
 
 # list project-scope records
 npx --yes skills@1.7.0 list --json
@@ -115,7 +115,7 @@ npx --yes skills@1.7.0 remove functional-testing -g -y
 For one-off use, the pinned CLI also exposes `use`; it requires an interactive terminal and its exact flags are version-dependent:
 
 ```bash
-npx --yes skills@1.7.0 use https://github.com/naodeng/awesome-qa-skills --skill api-testing --agent codex
+npx --yes skills@1.7.0 use https://github.com/msinah/skills-QAtest --skill api-testing --agent codex
 ```
 
 Replace `codex` with another agent name supported by the selected CLI version. Install one language at a time because the Chinese and English directories contain same-named Skills. The repository's Tested / Ecosystem compatible boundary and isolated smoke evidence are in [`docs/integrations/SKILLS_CLI_INTEGRATION.md`](../docs/integrations/SKILLS_CLI_INTEGRATION.md).

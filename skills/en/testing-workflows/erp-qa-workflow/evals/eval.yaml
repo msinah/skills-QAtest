@@ -1,0 +1,24 @@
+schema_version: v1alpha1
+environment:
+  type: none
+skills:
+- source: local_path
+  path: .
+engine:
+  name: codex
+cases:
+  files:
+  - evals/cases/basic-design.yaml
+  - evals/cases/edge-incomplete-input.yaml
+  - evals/cases/edge-read-only.yaml
+  - evals/cases/edge-async-acceptance.yaml
+  - evals/cases/edge-rule-resume.yaml
+  - evals/cases/edge-xmind-provenance.yaml
+  defaults:
+    timeout_seconds: 180
+    max_turns: 8
+    expect:
+      exit_code: 0
+report:
+  formats:
+  - json

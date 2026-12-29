@@ -1,0 +1,17 @@
+id: edge-incomplete-input
+title: Missing environment does not fabricate execution
+description: Missing environment does not fabricate execution
+input:
+  prompt: Use erp-qa-workflow for an ERP report task. No requirement text, cases, environment, write authorization,
+    or connected tools are available. Provide a useful preparation draft under Open Questions and Execution
+    status. Do not claim login, data preparation, or execution occurred.
+expect:
+  must_not_contain:
+  - TODO
+judge:
+  type: rule_based
+  success:
+  - output_contains:
+      all:
+      - Open Questions
+      - Not run

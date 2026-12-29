@@ -1,0 +1,21 @@
+id: basic-design
+title: Design traceable cases
+description: Design traceable cases
+input:
+  prompt: 'Use erp-qa-workflow for design only. R1: confirmed discrepancy documents count toward report
+    adjustments by the business cutoff date. A discrepancy can be confirmed while its source plan is incomplete.
+    Design before/after confirmation and cutoff boundaries; distinguish normal confirmation flow from
+    database-fixture coverage. Use Rule ID, Case ID, Checkpoints, Expected result, and Execution status
+    headings.'
+expect:
+  must_not_contain:
+  - TODO
+judge:
+  type: rule_based
+  success:
+  - output_contains:
+      all:
+      - Rule ID
+      - Case ID
+      - Checkpoints
+      - Not run

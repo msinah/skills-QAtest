@@ -10,7 +10,7 @@ from scripts import generate_skill_governance_matrix as matrix
 from scripts.tests.v3_v4_skill_contracts import CARD_IDS as V34_CANDIDATE_SLUGS
 
 ROOT = Path(__file__).resolve().parents[2]
-EXPECTED_LOGICAL_SKILL_COUNT = 164
+EXPECTED_LOGICAL_SKILL_COUNT = 165
 EXPECTED_CANDIDATE_COUNT = 100
 V20_CANDIDATE_SLUGS = {
     "decision-table-testing",
@@ -221,7 +221,12 @@ class GovernanceMatrixTest(unittest.TestCase):
             outside = root.parent / f"{root.name}-outside.txt"
             try:
                 outside.write_text("outside", encoding="utf-8")
-                (root / "link.txt").symlink_to(outside)
+                try:
+                    (root / "link.txt").symlink_to(outside)
+                except OSError as error:
+                    if getattr(error, "winerror", None) == 1314:
+                        self.skipTest("Windows account cannot create symbolic links")
+                    raise
                 for evidence_paths in (("",), ("skills",), ("link.txt",)):
                     with self.subTest(evidence_paths=evidence_paths):
                         review = {

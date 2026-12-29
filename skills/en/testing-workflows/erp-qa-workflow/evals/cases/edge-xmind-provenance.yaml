@@ -1,0 +1,22 @@
+id: edge-xmind-provenance
+title: XMind structure and evidence provenance
+description: XMind structure and evidence provenance
+input:
+  prompt: Use erp-qa-workflow to review a handoff only. The XMind ZIP/content.json parse but the target
+    client was never opened. TC-101 passed by user manual testing, not an AI retest. TC-102 skips this
+    retest but retains its old result. TC-103 is explicitly excluded from current totals. Preserve other
+    IDs. No file/edit tools are available. Output Provenance, Statistics scope, and Client verification;
+    do not invent saves or execution.
+expect:
+  must_not_contain:
+  - TODO
+judge:
+  type: rule_based
+  success:
+  - output_contains:
+      all:
+      - TC-101
+      - manual
+      - TC-102
+      - TC-103
+      - Client verification

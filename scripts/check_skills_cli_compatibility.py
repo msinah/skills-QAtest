@@ -27,6 +27,7 @@ REPRESENTATIVE_NAMES = (
     "performance-testing",
     "ai-agent-testing",
     "release-testing-workflow",
+    "erp-qa-workflow",
     "skill-change-verification",
 )
 

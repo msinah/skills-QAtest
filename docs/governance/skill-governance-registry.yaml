@@ -74,6 +74,42 @@
       ]
     },
     {
+      "slug": "erp-qa-workflow",
+      "section": "testing-workflows",
+      "zh_path": "skills/zh/testing-workflows/erp-qa-workflow",
+      "en_path": "skills/en/testing-workflows/erp-qa-workflow",
+      "virtual_domain": "D14",
+      "status": "Existing",
+      "priority": "UNASSESSED: no roadmap priority is assigned",
+      "related": "Optional requirements-analysis, test-case-writing, and testcase-writer-plus; built-in fallback; no runtime dependency",
+      "governance_evidence": "skills/zh/testing-workflows/erp-qa-workflow/SKILL.md",
+      "quality_score": {
+        "state": "NOT_SCORED",
+        "reason": "No reviewable nine-dimension Quality Score evidence is recorded; Phase 0 does not run a quality evaluation."
+      },
+      "eval_execution": {
+        "state": "NOT_RUN",
+        "reason": "Public scenario cases are provided; no model or live ERP execution is claimed by the package record."
+      },
+      "sdlc_stage": "Requirement review, test design, authorized execution, diagnosis, and delivery",
+      "roles": [
+        "QA"
+      ],
+      "inputs": "Current requirement/review sources, scope, cases, environment, authorization, and ledger",
+      "outputs": "Source-linked rules, cases, checkpoint evidence, statuses, and updated primary artifacts",
+      "workflow": "Self workflow: erp-qa-workflow",
+      "evidence_paths": [
+        "skills/zh/testing-workflows/erp-qa-workflow/SKILL.md",
+        "skills/en/testing-workflows/erp-qa-workflow/SKILL.md",
+        "skills/zh/testing-workflows/erp-qa-workflow/prompts/erp-qa-workflow.md",
+        "skills/en/testing-workflows/erp-qa-workflow/prompts/erp-qa-workflow.md",
+        "skills/zh/testing-workflows/erp-qa-workflow/evals/eval.yaml",
+        "skills/en/testing-workflows/erp-qa-workflow/evals/eval.yaml",
+        "skills/zh/testing-workflows/erp-qa-workflow/agents/openai.yaml",
+        "skills/en/testing-workflows/erp-qa-workflow/agents/openai.yaml"
+      ]
+    },
+    {
       "slug": "multi-role-quality-synthesis",
       "section": "testing-workflows",
       "zh_path": "skills/zh/testing-workflows/multi-role-quality-synthesis",

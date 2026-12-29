@@ -1,0 +1,9 @@
+version: 1
+metadata:
+  key: "erp-qa-workflow"
+interface:
+  display_name: "ERP QA Execution Workflow"
+  short_description: "Coordinate ERP cases, execution, logs, and evidence delivery"
+  default_prompt: "Use $erp-qa-workflow to advance the current authorized ERP QA task, verify acceptance checkpoints, and update the primary ledger."
+policy:
+  allow_implicit_invocation: true

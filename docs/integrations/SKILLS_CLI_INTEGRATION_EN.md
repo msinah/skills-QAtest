@@ -12,19 +12,19 @@ The repository-level entry point is English-first and installs a leaf Skill by c
 
 ```bash
 # Install English functional-testing
-npx skills add naodeng/awesome-qa-skills --skill functional-testing
+npx skills add msinah/skills-QAtest --skill functional-testing
 
 # Optional: target Codex explicitly
-npx skills add naodeng/awesome-qa-skills --skill functional-testing -a codex
+npx skills add msinah/skills-QAtest --skill functional-testing -a codex
 
 # Install the full English collection
-npx skills add naodeng/awesome-qa-skills
+npx skills add msinah/skills-QAtest
 ```
 
 Chinese requires explicit source selection; install one language per target by default:
 
 ```bash
-npx skills add https://github.com/naodeng/awesome-qa-skills/tree/main/skills/zh --skill functional-testing
+npx skills add https://github.com/msinah/skills-QAtest/tree/main/skills/zh --skill functional-testing
 ```
 
 ## V2 distribution contract
@@ -44,10 +44,10 @@ README keeps the everyday commands simple and unpinned. Reproduce CI or require 
 
 ```bash
 # Install fixed-version English functional-testing into a global Codex target
-npx --yes skills@1.7.0 add naodeng/awesome-qa-skills --skill functional-testing -g -a codex -y
+npx --yes skills@1.7.0 add msinah/skills-QAtest --skill functional-testing -g -a codex -y
 
 # Explicitly install fixed-version Chinese functional-testing
-npx --yes skills@1.7.0 add https://github.com/naodeng/awesome-qa-skills/tree/main/skills/zh --skill functional-testing -g -a codex -y
+npx --yes skills@1.7.0 add https://github.com/msinah/skills-QAtest/tree/main/skills/zh --skill functional-testing -g -a codex -y
 
 # Inspect records, update, and remove
 npx --yes skills@1.7.0 list --json
@@ -68,15 +68,15 @@ bash scripts/check_skills_cli_compatibility.sh
 This entry point performs a small, stable set of checks:
 
 - Local static contract: `SKILL.md`, frontmatter, `name`, directory alignment, same-language duplicates, and EN/ZH canonical-name alignment.
-- Representative discovery: `requirements-analysis`, `functional-testing`, `api-testing`, `performance-testing`, `ai-agent-testing`, `release-testing-workflow`, and `skill-change-verification`.
+- Representative discovery: `requirements-analysis`, `functional-testing`, `api-testing`, `performance-testing`, `ai-agent-testing`, `release-testing-workflow`, `erp-qa-workflow`, and `skill-change-verification`.
 - Repository-level `--list` discovery with fixed `skills@1.7.0`.
-- English-first `functional-testing` global Codex smoke, including the installed `SKILL.md`, canonical name, and English heading.
+- Isolated project-local Codex installation smoke for English-first `functional-testing` and both ERP workflow languages, including resource and language checks without replacing personal installations.
 
-CI runs one `skills-cli-compatibility` job in the existing `project-quality.yml` and sets `SKILLS_CLI_PACKAGE` to the current checkout, so a PR validates its changes instead of a fixed remote default branch. When run manually without that variable, the script defaults to `naodeng/awesome-qa-skills`; reproduce the CI source locally with `SKILLS_CLI_PACKAGE="$PWD" bash scripts/check_skills_cli_compatibility.sh`. It does not run a latest Canary and does not use total Skill count as a contract. The gate does not claim full real installation coverage, model replay, browser runtime coverage, business acceptance, or release evidence.
+CI runs one `skills-cli-compatibility` job in the existing `project-quality.yml` and sets `SKILLS_CLI_PACKAGE` to the current checkout, so a PR validates its changes instead of a fixed remote default branch. When run manually without that variable, the script defaults to `msinah/skills-QAtest`; reproduce the CI source locally with `SKILLS_CLI_PACKAGE="$PWD" bash scripts/check_skills_cli_compatibility.sh`. It does not run a latest Canary and does not use total Skill count as a contract. The gate does not claim full real installation coverage, model replay, browser runtime coverage, business acceptance, or release evidence.
 
 ## Tested and Ecosystem compatible
 
-- **Tested by this repository**: fixed `skills@1.7.0`, repository-level English discovery, the representative names above, and the English `functional-testing` Codex installation smoke.
+- **Tested by this repository**: fixed `skills@1.7.0`, repository-level English discovery, the representative names above, and the English `functional-testing` plus bilingual ERP workflow Codex installation smoke.
 - **Ecosystem compatible**: an Agent, version, or path declared usable by the upstream CLI but not covered by this repository's continuous gate evidence. Do not present it as project-tested support.
 
 ## Legacy installers and manual paths

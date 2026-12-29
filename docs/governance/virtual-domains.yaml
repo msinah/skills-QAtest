@@ -50,6 +50,7 @@
     "qa-quality-perspective": "D03",
     "ux-quality-perspective": "D07",
     "technical-quality-perspective": "D02",
+    "erp-qa-workflow": "D14",
     "daily-testing-workflow": "D14",
     "sprint-testing-workflow": "D14",
     "project-delivery-perspective": "D14",

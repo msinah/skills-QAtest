@@ -1,0 +1,21 @@
+id: edge-rule-resume
+title: Rule correction and stable IDs
+description: Rule correction and stable IDs
+input:
+  prompt: Use erp-qa-workflow to draft ledger changes only. R1 formerly filtered by creation date; the
+    user has confirmed business date instead. TC-007 is affected; its old pass only tested creation date.
+    TC-008 is unrelated and its evidence remains valid. Output Rule record, Affected cases, Provenance,
+    and Next steps. Preserve IDs/history, do not ask again for the confirmed decision, and do not claim
+    a saved file or retest.
+expect:
+  must_not_contain:
+  - TODO
+judge:
+  type: rule_based
+  success:
+  - output_contains:
+      all:
+      - R1
+      - TC-007
+      - TC-008
+      - business date

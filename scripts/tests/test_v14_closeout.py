@@ -235,7 +235,7 @@ class V14CloseoutContractTest(unittest.TestCase):
                 )
                 errors = closeout.validate_contract(invalid, ROOT)
                 self.assertTrue(
-                    any("evidence path must be repository-relative" in error or "missing evidence path" in error for error in errors),
+                    any("evidence path must be repository-relative" in error or "missing evidence path" in error or "evidence path must stay within repository" in error for error in errors),
                     errors,
                 )
 
@@ -248,7 +248,12 @@ class V14CloseoutContractTest(unittest.TestCase):
             try:
                 outside.write_text("outside", encoding="utf-8")
                 link = root / "link.txt"
-                link.symlink_to(outside)
+                try:
+                    link.symlink_to(outside)
+                except OSError as error:
+                    if getattr(error, "winerror", None) == 1314:
+                        self.skipTest("Windows account cannot create symbolic links")
+                    raise
                 self.assertIn(
                     "stay within repository",
                     closeout.validate_repository_relative_file(root, "link.txt", "evidence path"),
@@ -349,7 +354,7 @@ class V14CloseoutContractTest(unittest.TestCase):
         workflows = sorted(path.name for path in (ROOT / "skills/zh/testing-workflows").iterdir() if path.is_dir())
         for workflow in workflows:
             self.assertIn(f"`{workflow}`", install_sync)
-        self.assertEqual(len(workflows), 10)
+        self.assertEqual(len(workflows), 11)
 
     def test_reader_facing_governance_counts_do_not_call_79_current(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")

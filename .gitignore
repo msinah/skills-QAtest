@@ -113,3 +113,7 @@ allure-report/
 *.tar
 *.gz
 *.7z
+
+# Private QA environment instructions; keep only public example templates
+*.local.md
+**/references/local-codex-agents.md

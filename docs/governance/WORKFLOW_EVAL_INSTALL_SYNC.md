@@ -2,14 +2,15 @@
 
 # Workflow / Eval / 安装同步清单
 
-本清单把当前 10 个跨阶段 Workflow 的物理路径、双语包、最低 Eval 工件和安装入口放在同一处核对。它是文档与结构证据，不代表 Workflow 已在真实项目运行。
+本清单把当前 11 个跨阶段 Workflow 的物理路径、双语包、最低 Eval 工件和安装入口放在同一处核对。它是文档与结构证据，不代表 Workflow 已在真实项目运行。
 
-## 10 个 Workflow
+## 11 个 Workflow
 
 | Workflow | 中文路径 | English 路径 | Eval 结构 |
 | --- | --- | --- | --- |
 | `daily-testing-workflow` | `skills/zh/testing-workflows/daily-testing-workflow` | `skills/en/testing-workflows/daily-testing-workflow` | `eval.yaml` + 三类 case |
 | `discover-testing` | `skills/zh/testing-workflows/discover-testing` | `skills/en/testing-workflows/discover-testing` | `eval.yaml` + 三类 case |
+| `erp-qa-workflow` | `skills/zh/testing-workflows/erp-qa-workflow` | `skills/en/testing-workflows/erp-qa-workflow` | `eval.yaml` + 6 cases |
 | `multi-role-quality-synthesis` | `skills/zh/testing-workflows/multi-role-quality-synthesis` | `skills/en/testing-workflows/multi-role-quality-synthesis` | `eval.yaml` + 三类 case |
 | `product-quality-perspective` | `skills/zh/testing-workflows/product-quality-perspective` | `skills/en/testing-workflows/product-quality-perspective` | `eval.yaml` + 三类 case |
 | `project-delivery-perspective` | `skills/zh/testing-workflows/project-delivery-perspective` | `skills/en/testing-workflows/project-delivery-perspective` | `eval.yaml` + 三类 case |
@@ -30,7 +31,7 @@ bash scripts/install-skills-mac.sh --tool codex --lang en --dry-run
 powershell -ExecutionPolicy Bypass -File .\scripts\install-skills-windows.ps1 -Tool codex -Lang zh
 
 # npx skills
-npx skills add https://github.com/naodeng/awesome-qa-skills/tree/main/skills/zh/testing-workflows/discover-testing -g -a codex -y
+npx skills add https://github.com/msinah/skills-QAtest/tree/main/skills/zh/testing-workflows/discover-testing -g -a codex -y
 ```
 
 `--lang zh|en|all` 只控制源语言，`--skill` 使用物理 slug；中文和英文同名包建议分开安装，避免互相覆盖。根安装脚本、Windows 脚本和每 Skill shortcut 均以 [安装说明](../../scripts/INSTALL_SKILLS.md) 为准。
