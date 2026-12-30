@@ -17,10 +17,10 @@ description: Use this skill when coordinating ERP/WMS requirement review, test-c
 
 1. 读取[主提示词](prompts/erp-qa-workflow.md)，从本轮材料和当前台账恢复需求版本、范围、规则、用例、目标环境和已有授权。
 2. 核对需求、评审及直接上下游；将规则与来源保存到当前台账，建立 Rule ID → 场景 → Case ID → 检查点关系。
-3. 设计或修订用例。可调用已安装的需求分析、用例设计 Skill；缺少可选 Skill 时使用主提示词中的同阶段要求继续。
-4. 实际执行前核对页面、数据库和日志目标。在本轮授权内准备专用 QA 数据，从所需真实入口操作，确认最终持久化与下游结果。
-5. 异常时关联请求、业务号、日志、数据和代码查证；区分观察事实、疑似原因和已确认根因。
-6. 每例逐项判定，及时回写指定主文件，保存后回读并从实际文件生成统计。
+3. 设计或修订用例。对照需求收紧每条断言，保留独立场景、数量与原编号。可调用已安装的需求分析、用例设计 Skill；缺少可选 Skill 时使用主提示词中的同阶段要求继续。
+4. 核对环境、外部影响与授权，优先用正常新单走真实主流程。区分造数、实际操作和下游结果，首轮后主动补齐范围内能验证的缺口。
+5. 异常做单一变量对照，查请求、日志、数据和版本差异。交付可复现的缺陷描述、归属依据和脱敏截图。
+6. 从需求反查每个入口、状态和字段的实际证据。按授权回写并回读主文件，按用例统计，区分本轮实测、沿用、用户手测和接受关闭。仅聊天时不改文件。
 
 ## 核心约束
 
@@ -35,7 +35,7 @@ description: Use this skill when coordinating ERP/WMS requirement review, test-c
 - 评审、规则冲突或续测：[评审规则复用](references/review-rules.md)。
 - 登录、数据库、SSH 或工具接入：[本机配置与工具适配](references/environment.md)；填写[环境定位模板](assets/environment.example.md)的私有副本。
 - 准备或执行测试、交付手测数据：[执行与数据准备](references/execution.md)。
-- 报错、卡住或数据不一致：[日志排查](references/logs.md)。
+- 报错、卡住、数据不一致或整理 Bug：[日志排查与缺陷反馈](references/logs.md)。
 - XMind 编辑、状态统计或飞书复制：[XMind 交付](references/xmind.md)。
 - Markdown、表格或 XMind：[输出格式](output-formats.md)；新台账可参考[台账模板](assets/run-ledger.example.md)。
 - 首次使用：[启动示例](examples/start.md)。评测本 Skill 时使用 `evals/eval.yaml`。

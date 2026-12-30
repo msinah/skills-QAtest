@@ -4,8 +4,9 @@ description: XMind structure and evidence provenance
 input:
   prompt: Use erp-qa-workflow to review a handoff only. The XMind ZIP/content.json parse but the target
     client was never opened. TC-101 passed by user manual testing, not an AI retest. TC-102 skips this
-    retest but retains its old result. TC-103 is explicitly excluded from current totals. Preserve other
-    IDs. No file/edit tools are available. Output Provenance, Statistics scope, and Client verification;
+    retest but retains its old result. TC-103 is explicitly excluded from current totals. TC-104 requires the Create page but only Edit was tested. TC-105 previously failed and the user
+    accepted closure without a retest. Include a Not run section and identify accepted closures separately
+    from verified fixes. Count each case once. Preserve the remaining IDs. No file/edit tools are available. Output Provenance, Statistics scope, and Client verification;
     do not invent saves or execution.
 expect:
   must_not_contain:
@@ -20,3 +21,6 @@ judge:
       - TC-102
       - TC-103
       - Client verification
+      - TC-104
+      - Not run
+      - TC-105

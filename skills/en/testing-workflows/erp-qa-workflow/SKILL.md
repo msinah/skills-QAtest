@@ -17,10 +17,10 @@ Complete only the requested stages. Case design alone does not authorize live ex
 
 1. Read the [main prompt](prompts/erp-qa-workflow.md). Restore requirement version, scope, rules, cases, target environment, and existing authorization from current materials and the ledger.
 2. Check requirements, review records, and direct dependencies. Persist source-linked rules and map Rule ID → scenario → Case ID → acceptance checkpoint.
-3. Design or revise cases. Use installed requirement/case Skills when available; otherwise continue with the main prompt's built-in requirements.
-4. Before execution, match UI, database, and log targets. Prepare dedicated QA data within authorization, use the required real entry point, and verify persistence and downstream results.
-5. Diagnose errors with request IDs, business keys, logs, data, and code. Separate observations, suspected causes, and confirmed root causes.
-6. Decide each case from its checkpoints, update the designated primary file, reread it, and calculate totals from the saved artifact.
+3. Scope each assertion to the requirement. Keep distinct scenarios, existing case counts and identifiers when narrowing assertions. Use installed requirement/case Skills when available; otherwise continue with the main prompt's built-in requirements.
+4. Verify targets, external effects and authorization. Prefer fresh documents through the real business flow. Separate setup, actions and downstream evidence. Follow up on feasible gaps within scope.
+5. Vary one factor at a time. Trace requests, logs, data and versions. Provide reproducible findings with attribution, confidence and redacted evidence.
+6. Trace every required entry point, state and field back to actual evidence. Reread authorized updates and count each case once. Distinguish retests, carried results, user checks and accepted closures. Leave files untouched for chat-only reviews.
 
 ## Core Constraints
 
@@ -35,7 +35,7 @@ Complete only the requested stages. Case design alone does not authorize live ex
 - Reviews, conflicting rules, or resuming: [review and rule reuse](references/review-rules.md).
 - Login, databases, SSH, or tool setup: [environment adaptation](references/environment.md); use a private copy of the [environment template](assets/environment.example.md).
 - Test preparation, execution, or manual handoff: [execution](references/execution.md).
-- Errors, stuck tasks, or inconsistent data: [log diagnosis](references/logs.md).
+- Errors, stuck tasks, mismatches or bug reports: [diagnosis and developer feedback](references/logs.md).
 - XMind editing, totals, or copying to Feishu: [XMind delivery](references/xmind.md).
 - Markdown, tables, or XMind: [output formats](output-formats.md); start a new ledger from the [ledger template](assets/run-ledger.example.md) when useful.
 - First use: [starting examples](examples/start.md). Evaluate this Skill with `evals/eval.yaml`.
