@@ -224,35 +224,3 @@ AI 会生成定制化的测试策略。
 #### 25. Skills 之间有什么关系？
 
 查看 [skills-graph.md](docs/catalog/skills-graph.md) 了解 Skills 之间的依赖关系和推荐组合。
-
----
-
-### 贡献和社区
-
-#### 26. 如何贡献新的 skill？
-
-1. Fork 项目
-2. 创建新 Skill 目录
-3. 编写 SKILL.md、prompts/ 等文件
-4. 提交 Pull Request
-
-详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
-
-#### 27. 如何报告 bug？
-
-1. 搜索 [Issues](https://github.com/naodeng/awesome-qa-skills/issues)
-2. 如果未被报告，创建新 Issue
-3. 提供详细信息和复现步骤
-
-#### 28. 如何请求新 Skill？
-
-1. 搜索现有的 Feature Requests
-2. 创建新 Issue，标签选择 `enhancement`
-3. 详细描述 Skill 需求和使用场景
-
-#### 29. 如何获取更多帮助？
-
-1. 查看本 FAQ
-2. 查看 [README.md](README.md)
-3. 搜索 [Issues](https://github.com/naodeng/awesome-qa-skills/issues)
-4. 提问在 GitHub Issues

@@ -16,7 +16,7 @@ This repository builds on [Awesome QA Skills](https://github.com/naodeng/awesome
 
 **Online directory:** [https://inaodeng.com/qaskills/](https://inaodeng.com/qaskills/)
 
-**Quick links:** [Complete Skills index](docs/catalog/skills-index_EN.md) · [Composition Router catalog](docs/catalog/skills-composition_EN.md) · [Installation guide](scripts/INSTALL_SKILLS.md) · [Skills CLI integration guide](docs/integrations/SKILLS_CLI_INTEGRATION_EN.md) · [v1.4 governance closeout](docs/governance/PHASE_0_V1_4_CLOSEOUT_EN.md) · [Contributing](CONTRIBUTING_EN.md)
+**Quick links:** [Complete Skills index](docs/catalog/skills-index_EN.md) · [Composition Router catalog](docs/catalog/skills-composition_EN.md) · [Installation guide](scripts/INSTALL_SKILLS.md) · [Skills CLI integration guide](docs/integrations/SKILLS_CLI_INTEGRATION_EN.md) · [v1.4 governance closeout](docs/governance/PHASE_0_V1_4_CLOSEOUT_EN.md)
 
 ---
 
@@ -551,13 +551,4 @@ Suggested pilots: `functional-testing`, `api-testing`, `api-test-bruno`, `bug-re
 | [skills/SKILL_AUTHORING_EN.md](skills/SKILL_AUTHORING_EN.md) | Authoring and skill-up eval conventions |
 | [scripts/INSTALL_SKILLS.md](scripts/INSTALL_SKILLS.md) | Install options and tool paths |
 | [FAQ_EN.md](FAQ_EN.md) | FAQ (English) |
-| [CONTRIBUTING_EN.md](CONTRIBUTING_EN.md) | Contribution guide (English) |
 | [skills-graph_EN.md](docs/catalog/skills-graph_EN.md) | Skill relationship graph (reference) |
-
-## Contributing
-
-Issues and PRs are welcome: new skills, bilingual parity, prompt/evals improvements, installers, and docs.
-
-1. Read [CONTRIBUTING_EN.md](CONTRIBUTING_EN.md) and [skills/SKILL_AUTHORING_EN.md](skills/SKILL_AUTHORING_EN.md)
-2. Update zh and en together unless the change is intentionally single-language
-3. Run `bash scripts/check_skills_quality.sh` before opening a PR

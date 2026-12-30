@@ -1,6 +1,6 @@
 # Share Context
 
-本文档为后续拆分任务、并行 agent 或分片执行提供共享上下文。它不替代根目录 `AGENTS.md`、`README.md`、`CONTRIBUTING.md`、`skills/DIRECTORY_GUIDE.md` 或 `skills/SKILL_STYLE_GUIDE.md`；遇到冲突时，以更靠近编辑位置的项目规则和用户最新指令为准。
+本文档为后续拆分任务、并行 agent 或分片执行提供共享上下文。它不替代根目录 `AGENTS.md`、`README.md`、`skills/DIRECTORY_GUIDE.md` 或 `skills/SKILL_STYLE_GUIDE.md`；遇到冲突时，以更靠近编辑位置的项目规则和用户最新指令为准。
 
 ## Project Snapshot
 
@@ -160,7 +160,6 @@ bash scripts/generate-install-shortcuts.sh
 ## Useful Entry Points
 
 - 项目介绍：`README.md`、`README_EN.md`
-- 贡献流程：`CONTRIBUTING.md`
 - 全量索引：`skills-index.md`
 - 目录规范：`skills/DIRECTORY_GUIDE.md`
 - skill 写作规范：`skills/SKILL_STYLE_GUIDE.md`

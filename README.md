@@ -16,7 +16,7 @@
 
 **在线目录：** [https://inaodeng.com/qaskills/](https://inaodeng.com/qaskills/)
 
-**快速入口：** [完整技能索引](docs/catalog/skills-index.md) · [Composition 路由目录](docs/catalog/skills-composition.md) · [安装说明](scripts/INSTALL_SKILLS.md) · [Skills CLI 集成指南](docs/integrations/SKILLS_CLI_INTEGRATION.md) · [v1.4 治理收口](docs/governance/PHASE_0_V1_4_CLOSEOUT.md) · [贡献指南](CONTRIBUTING.md)
+**快速入口：** [完整技能索引](docs/catalog/skills-index.md) · [Composition 路由目录](docs/catalog/skills-composition.md) · [安装说明](scripts/INSTALL_SKILLS.md) · [Skills CLI 集成指南](docs/integrations/SKILLS_CLI_INTEGRATION.md) · [v1.4 治理收口](docs/governance/PHASE_0_V1_4_CLOSEOUT.md)
 
 ---
 
@@ -551,13 +551,4 @@ bash scripts/run_skill_eval.sh skills/zh/testing-types/functional-testing/evals/
 | [skills/SKILL_AUTHORING.md](skills/SKILL_AUTHORING.md) | 编写与 skill-up 评测约定 |
 | [scripts/INSTALL_SKILLS.md](scripts/INSTALL_SKILLS.md) | 安装参数与工具路径 |
 | [FAQ.md](FAQ.md) | 常见问题 |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | 贡献流程 |
 | [skills-graph.md](docs/catalog/skills-graph.md) | 技能关系图（参考） |
-
-## 贡献
-
-欢迎提交 Issue / PR：新增 skill、补齐双语、改进 prompt 与 evals、完善安装与文档。
-
-1. 阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [skills/SKILL_AUTHORING.md](skills/SKILL_AUTHORING.md)
-2. 中英文通常需同步更新（除非明确只要单语）
-3. 本地跑通 `bash scripts/check_skills_quality.sh` 后再提 PR

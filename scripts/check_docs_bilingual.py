@@ -12,7 +12,6 @@ from urllib.parse import unquote
 PROJECT_PAIRS = (
     ("docs/integrations/ERP_QA_WORKFLOW.md", "docs/integrations/ERP_QA_WORKFLOW_EN.md"),
     ("README.md", "README_EN.md"),
-    ("CONTRIBUTING.md", "CONTRIBUTING_EN.md"),
     ("FAQ.md", "FAQ_EN.md"),
     ("docs/catalog/skills-index.md", "docs/catalog/skills-index_EN.md"),
     ("docs/catalog/skills-graph.md", "docs/catalog/skills-graph_EN.md"),

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-本文件面向 coding agent（Cursor、Codex、Claude Code 等），补充 README 之外的项目操作约定。人类贡献者请优先看 [README.md](README.md)、[CONTRIBUTING.md](CONTRIBUTING.md)、[skills/DIRECTORY_GUIDE.md](skills/DIRECTORY_GUIDE.md)。
+本文件面向 coding agent（Cursor、Codex、Claude Code 等），补充 README 之外的项目操作约定。使用说明见 [README.md](README.md)、[skills/DIRECTORY_GUIDE.md](skills/DIRECTORY_GUIDE.md)。
 
 ## Project overview
 
@@ -78,7 +78,7 @@ description: Use this skill when ...; triggers include 中文触发词 and Engli
 - 默认输出 Markdown；需要 Excel/CSV/JSON/Word 时指向 `output-formats.md`。
 - 每个新增或修改的 skill 都必须配置并维护 `evals/`（skill-up：`eval.yaml` + `cases/*.yaml`）；至少覆盖成功路径、信息不完整、范围/风险边界三类用例。详见 [skills/SKILL_AUTHORING.md](skills/SKILL_AUTHORING.md)。
 
-参考现有 skill（如 `skills/zh/testing-types/functional-testing/`），不要照搬 [CONTRIBUTING.md](CONTRIBUTING.md) 里较旧的「basic/intermediate/advanced」三层 prompt 结构——当前以单主 prompt + 可选增强版 skill 为准。
+参考现有 skill（如 `skills/zh/testing-types/functional-testing/`），采用单主 prompt + 可选增强版 skill。
 
 批量优化 / eval 脚手架：
 
@@ -193,7 +193,6 @@ bash scripts/setup-git-hooks.sh
 | --- | --- |
 | 怎么用 / 装 skill | [README.md](README.md)、[scripts/INSTALL_SKILLS.md](scripts/INSTALL_SKILLS.md) |
 | 目录规范 | [skills/DIRECTORY_GUIDE.md](skills/DIRECTORY_GUIDE.md)、[skills/SKILL_STYLE_GUIDE.md](skills/SKILL_STYLE_GUIDE.md) |
-| 贡献流程 | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | 常见问题 | [FAQ.md](FAQ.md) |
 | 技能总览 | [docs/catalog/skills-index.md](docs/catalog/skills-index.md) |
 
