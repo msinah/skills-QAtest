@@ -4,7 +4,7 @@
 
 按语言分区的 **AI 测试辅助技能库**（Agent Skills）。面向 Codex、Cursor、Claude Code、Kiro、OpenCode、Trae 等工具，提供可独立安装、可组合调用的测试工作流与测试类型技能。
 
-本仓库在 [Awesome QA Skills](https://github.com/naodeng/awesome-qa-skills) 基础上维护测试实践，新增 `erp-qa-workflow`：需求/评审核对 → 用例修订 → QA 数据 → 实际执行 → 日志定位 → XMind 结果回写。上游版权和 [许可证](LICENSE)保留，使用与分发须遵循原许可证。
+本仓库在 [Awesome QA Skills](https://github.com/naodeng/awesome-qa-skills) 基础上维护测试实践，新增 `erp-qa-workflow`：需求/评审核对 → 用例修订 → QA 数据 → 实际执行 → 日志定位 → XMind 结果回写。上游版权和 [许可证](docs/LICENSE)保留，使用与分发须遵循原许可证。
 
 **执行工作流：** [中文技能](skills/zh/testing-workflows/erp-qa-workflow/SKILL.md) · [使用与工具适配](docs/integrations/ERP_QA_WORKFLOW.md) · [启动示例](skills/zh/testing-workflows/erp-qa-workflow/examples/start.md)
 
@@ -482,7 +482,7 @@ awesome-qa-skills/
 ├── AGENTS.md                    # Coding Agent 操作约定
 ├── docs/catalog/                # 全量索引与关系图
 ├── README.md / README_EN.md
-└── LICENSE
+└── docs/LICENSE
 ```
 
 ### 单个 Skill 约定结构

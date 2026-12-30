@@ -4,7 +4,7 @@
 
 A language-partitioned **AI testing skills library** (Agent Skills) for Codex, Cursor, Claude Code, Kiro, OpenCode, Trae, and similar tools. It ships independently installable, composable skills for testing workflows and testing types.
 
-This repository builds on [Awesome QA Skills](https://github.com/naodeng/awesome-qa-skills) and adds `erp-qa-workflow`: requirements/reviews → case updates → QA data → execution → log diagnosis → XMind result writeback. Upstream attribution and the [license](LICENSE) remain in effect for use and redistribution.
+This repository builds on [Awesome QA Skills](https://github.com/naodeng/awesome-qa-skills) and adds `erp-qa-workflow`: requirements/reviews → case updates → QA data → execution → log diagnosis → XMind result writeback. Upstream attribution and the [license](docs/LICENSE) remain in effect for use and redistribution.
 
 **Execution workflow:** [English Skill](skills/en/testing-workflows/erp-qa-workflow/SKILL.md) · [Usage and adaptation](docs/integrations/ERP_QA_WORKFLOW_EN.md) · [Starting examples](skills/en/testing-workflows/erp-qa-workflow/examples/start.md)
 
@@ -482,7 +482,7 @@ awesome-qa-skills/
 ├── AGENTS.md                    # Conventions for coding agents
 ├── docs/catalog/                # Full index and relationship graph
 ├── README.md / README_EN.md
-└── LICENSE
+└── docs/LICENSE
 ```
 
 ### Per-skill layout
