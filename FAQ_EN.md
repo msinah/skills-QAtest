@@ -250,11 +250,7 @@ See [CONTRIBUTING_EN.md](CONTRIBUTING_EN.md) for details.
 2. Create new Issue with `enhancement` label
 3. Describe Skill requirements and use cases in detail
 
-#### 29. What is the project license?
-
-PolyForm Noncommercial License 1.0.0. You may use, modify, and distribute for noncommercial purposes.
-
-#### 30. How to get more help?
+#### 29. How to get more help?
 
 1. Check this FAQ
 2. Check [README_EN.md](README_EN.md)

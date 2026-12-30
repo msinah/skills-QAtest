@@ -8,7 +8,6 @@
 
 **执行工作流：** [中文技能](skills/zh/testing-workflows/erp-qa-workflow/SKILL.md) · [使用与工具适配](docs/integrations/ERP_QA_WORKFLOW.md) · [启动示例](skills/zh/testing-workflows/erp-qa-workflow/examples/start.md)
 
-[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-blue.svg)](./LICENSE)
 [![Skills](https://img.shields.io/badge/skills-330%20(zh%2Ben)-0A7EA4)](./docs/catalog/skills-index.md)
 [![Workflows](https://img.shields.io/badge/workflows-11-informational)](./skills/zh/testing-workflows/)
 [![Testing types](https://img.shields.io/badge/testing%20types-149-informational)](./skills/zh/testing-types/)
@@ -483,7 +482,7 @@ awesome-qa-skills/
 ├── AGENTS.md                    # Coding Agent 操作约定
 ├── docs/catalog/                # 全量索引与关系图
 ├── README.md / README_EN.md
-└── LICENSE                      # PolyForm Noncommercial 1.0.0
+└── LICENSE
 ```
 
 ### 单个 Skill 约定结构
@@ -562,7 +561,3 @@ bash scripts/run_skill_eval.sh skills/zh/testing-types/functional-testing/evals/
 1. 阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [skills/SKILL_AUTHORING.md](skills/SKILL_AUTHORING.md)
 2. 中英文通常需同步更新（除非明确只要单语）
 3. 本地跑通 `bash scripts/check_skills_quality.sh` 后再提 PR
-
-## 许可证
-
-本仓库采用 [PolyForm Noncommercial License 1.0.0](./LICENSE)。您可以自由使用、修改和分发本软件，但仅限非商业目的（如个人学习、研究、实验、慈善机构、教育机构、公共研究组织、政府机构等用途）。

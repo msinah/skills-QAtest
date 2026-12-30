@@ -250,11 +250,7 @@ AI 会生成定制化的测试策略。
 2. 创建新 Issue，标签选择 `enhancement`
 3. 详细描述 Skill 需求和使用场景
 
-#### 29. 项目的许可证是什么？
-
-PolyForm Noncommercial License 1.0.0。允许自由使用、修改和分发，但仅限非商业用途。
-
-#### 30. 如何获取更多帮助？
+#### 29. 如何获取更多帮助？
 
 1. 查看本 FAQ
 2. 查看 [README.md](README.md)

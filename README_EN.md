@@ -8,7 +8,6 @@ This repository builds on [Awesome QA Skills](https://github.com/naodeng/awesome
 
 **Execution workflow:** [English Skill](skills/en/testing-workflows/erp-qa-workflow/SKILL.md) · [Usage and adaptation](docs/integrations/ERP_QA_WORKFLOW_EN.md) · [Starting examples](skills/en/testing-workflows/erp-qa-workflow/examples/start.md)
 
-[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-blue.svg)](./LICENSE)
 [![Skills](https://img.shields.io/badge/skills-330%20(zh%2Ben)-0A7EA4)](./docs/catalog/skills-index_EN.md)
 [![Workflows](https://img.shields.io/badge/workflows-11-informational)](./skills/en/testing-workflows/)
 [![Testing types](https://img.shields.io/badge/testing%20types-149-informational)](./skills/en/testing-types/)
@@ -483,7 +482,7 @@ awesome-qa-skills/
 ├── AGENTS.md                    # Conventions for coding agents
 ├── docs/catalog/                # Full index and relationship graph
 ├── README.md / README_EN.md
-└── LICENSE                      # PolyForm Noncommercial 1.0.0
+└── LICENSE
 ```
 
 ### Per-skill layout
@@ -562,7 +561,3 @@ Issues and PRs are welcome: new skills, bilingual parity, prompt/evals improveme
 1. Read [CONTRIBUTING_EN.md](CONTRIBUTING_EN.md) and [skills/SKILL_AUTHORING_EN.md](skills/SKILL_AUTHORING_EN.md)
 2. Update zh and en together unless the change is intentionally single-language
 3. Run `bash scripts/check_skills_quality.sh` before opening a PR
-
-## License
-
-This repository is licensed under the [PolyForm Noncommercial License 1.0.0](./LICENSE). You may use, modify, and distribute the software for noncommercial purposes only (e.g. personal study, research, experimentation, charitable organizations, educational institutions, public research organizations, or government institutions).
